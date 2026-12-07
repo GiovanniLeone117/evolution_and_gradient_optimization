@@ -13,16 +13,12 @@ import matplotlib.pyplot as plt
 COEFFICIENTS = [1, -1, -5, 5, 4, -4] # The real valued root solutions is x = 1, x = -1, x = 0
 X = 0.4 # Random initial guess for x
 
-solution = 1
-tolerant_residual = 1e-10
-
-# Converge if x is this close to the known root solution
-ROOT = 1
+tolerant_residual = 1e-5 # Converge if f(x) is this close to 0
 
 # HYPERPARAMETERS
 #TODO this is a fixed learning rate, adjust it to be adaptive to the gradient to prevent overshooting the minimum of the loss function.
 LEARNING_RATE = 0.001
-NUM_ITERATIONS = 1000000
+NUM_ITERATIONS = 10000
 
 
 PRINT_EVERY = 1000
@@ -83,13 +79,10 @@ def gradient_descent(x: float):
         loss_history.append(loss)
         gradient_history.append(gradient)
 
-        #if abs(p_x) <= tolerant_residual:
-            #print("Converged")
-            #break
-
-        if abs(x - ROOT) <= 1e-6:
-            print(f"Converged at iteration {i + 1}")
+        if abs(p_x) <= tolerant_residual:
+            print("Converged")
             break
+
 
     return np.array(x_history), np.array(loss_history), np.array(gradient_history)
 

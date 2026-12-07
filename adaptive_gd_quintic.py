@@ -15,13 +15,8 @@ import math
 COEFFICIENTS = [1, 0, 0, 0, -1, 0] # The real valued root solutions is x = -1.1
 X = 0.6 # Initial guess for x
 
-# solution = 1
-
 # Converge if f(x) is this close to 0
 tolerant_residual = 1e-5
-
-# Converge if x is this close to the known root solution
-ROOT = 1
 
 # HYPERPARAMETERS
 LEARNING_RATE = 0.001

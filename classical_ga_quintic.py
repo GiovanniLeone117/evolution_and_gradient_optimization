@@ -15,7 +15,6 @@ import random
 
 POPULATION_SIZE = 10
 NUM_GENERATIONS = 100
-#CROSSOVER_RATE = 0.8 traditional gene crossover will not be used in this implementation
 MUTATION_RATE = 0.1
 
 # Define the polynomial parameters
