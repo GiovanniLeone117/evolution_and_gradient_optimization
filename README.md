@@ -21,7 +21,7 @@ For the gradient-based methods, the loss is the squared residual p(x)², and for
 | File | Description |
 |---|---|
 | `classical_ga_diophantine.py` | Genetic algorithm for linear Diophantine equations |
-| `<your quintic GA file>.py` | Genetic algorithm for quintic roots |
+| `classical_ga_quintic.py` | Genetic algorithm for quintic roots |
 | `gradient_descent_quintic.py` | Classical gradient descent for quintic roots |
 | `adaptive_gd_quintic.py` | Momentum, AdaGrad, RMSProp, and Adam for quintic roots |
 
