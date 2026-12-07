@@ -43,7 +43,7 @@ Run any file directly, for example:
 python gradient_descent_quintic.py
 ```
 
-Each run produces a plot of the residual against iteration (or generation).
+Each run produces a plot of the loss against iteration (or generation).
 
 ## Configuration
 
