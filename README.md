@@ -14,7 +14,7 @@ This project implements a genetic algorithm and several first-order gradient-bas
 | Genetic algorithm | ✓ | ✓ (to 2 decimal places) |
 | Gradient-based (classical GD, momentum, AdaGrad, RMSProp, Adam) | | ✓ |
 
-For the gradient-based methods, the loss is the squared residual p(x)², and for the genetic algorithms, fitness is the absolute residual. Convergence is shown by plotting the residual against iteration (or generation).
+For the gradient-based methods, the loss is the squared residual p(x)², and for the genetic algorithms, fitness is the absolute difference between the left and right hand side of the equation. Convergence is shown by plotting the loss/fitness against iteration (or generation).
 
 ## Project Structure
 
