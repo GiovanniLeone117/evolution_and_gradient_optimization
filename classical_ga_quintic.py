@@ -53,29 +53,6 @@ def get_fitness(individuals, coefficients) -> np.ndarray:
     return fitness_values
 
 
-def roulette_wheel_selection(population, fitness_values) -> np.ndarray:
-    """
-    Selects individuals from the population as parents for the next generations
-    using roulette wheel selection. The probability of selecting an individual
-    is directly proportional to its fitness. Individuals with lower fitness
-    values (closer to the real solution) have a higher chance of being selected.
-    :param population:
-    :param fitness:
-    :return:
-    """
-    # Calculate the total fitness value of the entire population
-    total_fitness = np.sum(fitness_values)
-    pop_size = len(population)
-
-    # Get the probability of selecting each individual
-    # probabilities = fitness / total_fitness
-    probabilities = (1 - (fitness_values / total_fitness)) / (pop_size - 1)
-
-    # Select individuals based on their probabilities
-    selected_indices = np.random.choice(np.arange(len(population)), size=len(population), p=probabilities)
-    return population[selected_indices]
-
-
 def tournament_selection(population, fitness_values, tournament_size=TOURNAMENT_SIZE):
     """
     Selects the best individuals from the population based on a subset
@@ -177,6 +154,25 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+
+"""
+ARCHIVE
+def roulette_wheel_selection(population, fitness_values) -> np.ndarray:
+
+    # Calculate the total fitness value of the entire population
+    total_fitness = np.sum(fitness_values)
+    pop_size = len(population)
+
+    # Get the probability of selecting each individual
+    # probabilities = fitness / total_fitness
+    probabilities = (1 - (fitness_values / total_fitness)) / (pop_size - 1)
+
+    # Select individuals based on their probabilities
+    selected_indices = np.random.choice(np.arange(len(population)), size=len(population), p=probabilities)
+    return population[selected_indices]
+"""
 
 
 
