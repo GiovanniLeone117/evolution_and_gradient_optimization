@@ -1,3 +1,5 @@
+# AUTHOR: Gino Leone
+
 """
 This file implements a gradient descent algorithm for solving continuous 5th
 degree polynomials in the form of p(x) = a_1x_1^5 + | - a_2x_2^4.... + | - ... a_nx_n^1 + | - c = 0
@@ -5,19 +7,25 @@ where a_n, x_n and c are all read numbers. The goal is to find the roots of the 
 where p(x) = 0. Continuous is defined as the polynomial being differentiable at all points in its domain.
 """
 import numpy as np
+import matplotlib.pyplot as plt
 
 # Coefficients for the quintic equation
-COEFFICIENTS = [1, 0, 0, 0, -1, 0.6] # The real valued root solutions is x = 1, x = -1, x = 0
-X = 1.4 # Random initial guess for x
+COEFFICIENTS = [1, -1, -5, 5, 4, -4] # The real valued root solutions is x = 1, x = -1, x = 0
+X = 0.4 # Random initial guess for x
 
 solution = 1
 tolerant_residual = 1e-10
 
+# Converge if x is this close to the known root solution
+ROOT = 1
+
 # HYPERPARAMETERS
 #TODO this is a fixed learning rate, adjust it to be adaptive to the gradient to prevent overshooting the minimum of the loss function.
 LEARNING_RATE = 0.001
-NUM_ITERATIONS = 5000
+NUM_ITERATIONS = 1000000
 
+
+PRINT_EVERY = 1000
 
 def loss_calculation(x: float):
     """
@@ -60,14 +68,65 @@ def gradient_descent(x: float):
     Each iteration will adjust the value of x to achieve optimization
     of the loss function.
     """
+    x_history, loss_history, gradient_history = [], [], []
+
     for i in range(NUM_ITERATIONS):
         loss, p_x = loss_calculation(x)
         gradient = gradient_calculation(x)
-        print(f"Iteration {i + 1}: Loss = {loss}, Gradient = {gradient}, x = {x}")
+
+        if i % PRINT_EVERY == 0:
+            print(f"Iteration {i + 1}: Loss = {loss}, Gradient = {gradient}, x = {x}")
+
         x = update_x(gradient, x)
-        if abs(p_x) <= tolerant_residual:
-            print("Converged")
+
+        x_history.append(x)
+        loss_history.append(loss)
+        gradient_history.append(gradient)
+
+        #if abs(p_x) <= tolerant_residual:
+            #print("Converged")
+            #break
+
+        if abs(x - ROOT) <= 1e-6:
+            print(f"Converged at iteration {i + 1}")
             break
+
+    return np.array(x_history), np.array(loss_history), np.array(gradient_history)
+
+
+
+def plot_iterations(x_hist, loss_hist, grad_hist,
+                    optimizer_name="Classical gradient descent", details=None):
+    """
+    Plots the residual |p(x)| (square root of the loss) against iteration.
+    A log-spaced subset of iterations is plotted, which keeps the figure light
+    and still shows the early behavior.
+    :param optimizer_name: shown in the title, e.g. "Momentum", "AdaGrad", "Adam"
+    :param details: text shown in parentheses after the name; defaults to the learning rate
+    """
+    # Font sizes (same as the genetic algorithm plot)
+    TITLE_SIZE = 18
+    LABEL_SIZE = 16
+    TICK_SIZE = 14
+
+    if details is None:
+        details = f"learning rate = {LEARNING_RATE}"
+
+    n = len(loss_hist)
+    iters = np.arange(1, n + 1)
+    idx = np.unique(np.logspace(0, np.log10(n), 2000).astype(int)) - 1
+
+    residual = np.maximum(loss_hist, 1e-300)    # floor avoids log(0)
+
+    plt.figure(figsize=(10, 6))
+    plt.loglog(iters[idx], residual[idx], linewidth=2)
+    plt.xlabel("Iteration (log scale)", fontsize=LABEL_SIZE)
+    plt.ylabel("Loss p(x)^2 (log scale)", fontsize=LABEL_SIZE)
+    plt.title(f"{optimizer_name} ({details})", fontsize=TITLE_SIZE)
+    plt.tick_params(axis="both", which="major", labelsize=TICK_SIZE)
+    plt.grid(True, which="both", alpha=0.3)
+    plt.tight_layout()
+    plt.show()
 
 
 
@@ -81,7 +140,8 @@ def main():
     new_x = update_x(gradient, X)
     print(new_x)
     """
-    gradient_descent(X)
+    x_hist, loss_hist, gradient_hist = gradient_descent(X)
+    plot_iterations(x_hist, loss_hist, gradient_hist)
 
 
 if __name__ == "__main__":
